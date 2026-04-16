@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory; 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Category; 
 
 class Phone extends Model
 {
@@ -16,6 +17,14 @@ class Phone extends Model
         'phone_model',
         'phone_price',
         'phone_display_size',
-        'phone_is_smartphone'
+        'phone_is_smartphone',
+        'category_id', 
+        'barcode'      
     ];
+
+    
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
 }

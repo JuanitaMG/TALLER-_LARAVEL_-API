@@ -19,7 +19,8 @@ class PhoneController extends Controller
 
     public function show($id)
     {
-        return Phone::findOrFail($id);
+       
+        return Phone::with('category')->findOrFail($id);
     }
 
     public function update(PhoneRequest $request, $id)

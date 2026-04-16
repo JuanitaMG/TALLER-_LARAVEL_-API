@@ -11,7 +11,7 @@ class PhoneRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true; // authorize() → true (si no, no deja pasar nada)
+        return true; 
     }
 
     /**
@@ -24,7 +24,9 @@ class PhoneRequest extends FormRequest
             'phone_model' => 'required|string|max:100',
             'phone_price' => 'required|numeric|min:0',
             'phone_display_size' => 'required|integer|min:1',
-            'phone_is_smartphone' => 'required|boolean'
+            'phone_is_smartphone' => 'required|boolean',
+            'category_id' => 'required|exists:categories,id',
+            'barcode' => 'required|string|max:50'
         ];
     }
 }
